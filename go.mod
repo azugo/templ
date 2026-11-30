@@ -3,11 +3,11 @@ module azugo.io/templ
 go 1.26.0
 
 require (
-	azugo.io/azugo v0.51.0
-	azugo.io/core v0.51.0
+	azugo.io/azugo v0.52.0
+	azugo.io/core v0.52.1
 	github.com/a-h/templ v0.3.1118
 	github.com/go-quicktest/qt v1.102.0
-	github.com/valyala/fasthttp v1.79.0
+	github.com/valyala/fasthttp v1.81.0
 )
 
 require (
@@ -25,7 +25,7 @@ require (
 	github.com/goccy/go-json v0.12.0 // indirect
 	github.com/google/go-cmp v0.7.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
-	github.com/klauspost/compress v1.20.4 // indirect
+	github.com/klauspost/compress v1.20.5 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/kr/text v0.2.0 // indirect
 	github.com/lafriks/http2 v0.6.1 // indirect
