@@ -3,16 +3,16 @@ module azugo.io/templ
 go 1.26.0
 
 require (
-	azugo.io/azugo v0.53.2
-	azugo.io/core v0.52.3
+	azugo.io/azugo v0.53.3
+	azugo.io/core v0.53.0
 	github.com/a-h/templ v0.3.1118
 	github.com/go-quicktest/qt v1.102.0
-	github.com/valyala/fasthttp v1.84.0
+	github.com/valyala/fasthttp v1.85.0
 )
 
 require (
 	github.com/VictoriaMetrics/metrics v1.45.1 // indirect
-	github.com/cenkalti/backoff/v7 v7.1.0 // indirect
+	github.com/cenkalti/backoff/v7 v7.1.5 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/dgraph-io/ristretto/v2 v2.4.2 // indirect
 	github.com/dustin/go-humanize v1.1.0 // indirect

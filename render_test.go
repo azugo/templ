@@ -338,3 +338,41 @@ func TestRenderFragments(t *testing.T) {
 		fasthttp.ReleaseResponse(resp)
 	}
 }
+
+func TestRenderHoldsNoRequestBytes(t *testing.T) {
+	t.Setenv("METRICS_ENABLED", "false")
+
+	a, err := server.New(nil, server.Options{AppName: "Test", AppVer: "1.0.0"})
+	qt.Assert(t, qt.IsNil(err))
+
+	rec := &fakeInstr{}
+	a.Instrumentation(rec.observe)
+
+	app := azugo.NewTestApp(a)
+	app.Start(t)
+	defer app.Stop()
+
+	var aliases []string
+
+	app.Get("/", func(ctx *azugo.Context) {
+		v := ctx.Query.StringOptional("v")
+		Render(ctx, templ.ComponentFunc(func(_ context.Context, w io.Writer) error {
+			_, err := io.WriteString(w, *v+ctx.UserAgent())
+
+			return err
+		}), Name("home.page"))
+
+		rec.mu.Lock()
+		aliases = azugo.RequestAliases(ctx, []any{ctx.Response().Body(), rec})
+		rec.mu.Unlock()
+	})
+
+	c := app.TestClient()
+
+	resp, err := c.Get("/", c.WithQuery(map[string]any{"v": "value"}), c.WithHeader(http.HeaderUserAgent, "client/1"))
+	qt.Assert(t, qt.IsNil(err))
+	defer fasthttp.ReleaseResponse(resp)
+
+	qt.Check(t, qt.Equals(string(resp.Body()), "valueclient/1"))
+	qt.Check(t, qt.HasLen(aliases, 0))
+}
